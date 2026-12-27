@@ -149,6 +149,36 @@
       display: inline-block;
     }
 
+    .staff-badge {
+      display: none;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 4px;
+      border-radius: 999px;
+      background-color: #1c355e;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+
+    .chat-app.is-staff .staff-badge {
+      display: inline-flex;
+    }
+
+    .chip-btn.staff-exit {
+      border-color: #cbd5e1;
+      background-color: #f8fafc;
+      color: #1c355e;
+    }
+
+    .chip-btn.staff-exit:hover {
+      background-color: #e8eef7;
+      border-color: #1c355e;
+    }
+
     .header-reset-btn {
       display: inline-flex;
       align-items: center;
@@ -426,6 +456,134 @@
       letter-spacing: 0.03em;
     }
 
+    .brn-card {
+      background-color: #f4f7fb;
+      border: 1px solid #cfdbe9;
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .brn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brn-store-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1c355e;
+      letter-spacing: -0.02em;
+    }
+
+    .brn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .brn-label {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .brn-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1c355e;
+      letter-spacing: 0.03em;
+    }
+
+    .brn-value.raw {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .store-tag-h {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background-color: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .store-info-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1c355e;
+      text-align: right;
+    }
+
+    .store-info-val.highlight {
+      font-size: 14.8px;
+      color: #a1221a;
+    }
+
+    .item-list {
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .item-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .item-code {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* Quick Reply Chips */
     .quick-replies {
       display: flex;
@@ -566,7 +724,7 @@
   </style>
 </head>
 <body>
-  <div class="chat-app" role="application" aria-label="멕시카나 안내 챗봇">
+  <div id="chatApp" class="chat-app" role="application" aria-label="멕시카나 안내 챗봇">
     <header class="chat-header">
       <div class="header-brand">
         <div class="brand-avatar">
@@ -577,6 +735,7 @@
           <div class="brand-status">
             <span class="status-dot" aria-hidden="true"></span>
             <span>오프라인 프로토타입 · 바로 응답</span>
+            <span id="staffBadge" class="staff-badge">직원 모드</span>
           </div>
         </div>
       </div>
@@ -637,7 +796,7 @@
       resetKeywords: ["처음으로", "처음", "홈", "메뉴", "초기화", "다시", "start", "home"],
       availableTestKeywords: ["웹발주", "발주"],
       fallback: {
-        text: "죄송합니다. 입력하신 내용과 일치하는 안내를 찾지 못했습니다.\n현재 테스트 가능한 키워드(웹발주, 발주)를 입력하시거나 아래 버튼을 눌러 확인해 주세요.",
+        text: "아직 학습되지 않은 키워드 입니다. 궁금하신 키워드를 입력해주세요 (예 : 웹발주, 발주)",
         quickReplies: [
           { label: "웹발주 / 발주", action: "open_topic", topicId: "weborder" },
           { label: "처음으로", action: "reset", variant: "secondary" }
@@ -648,7 +807,7 @@
           id: "weborder",
           title: "웹발주 / 발주",
           parentKeywords: ["웹발주", "발주", "웹 발주", "주문"],
-          promptText: "웹발주와 관련해 어떤 내용을 확인하시겠어요?\n아래 버튼을 누르거나 번호(1 또는 2)를 입력해 주세요.",
+          promptText: "웹발주와 관련해 어떤 내용을 확인하시겠어요?\n아래 버튼을 누르거나 번호(1, 2 또는 3)를 입력해 주세요.",
           subQuestions: [
             {
               id: "site_url",
@@ -679,14 +838,382 @@
                   { label: "비밀번호", value: "물류코드 숫자 5자리", isCode: false }
                 ]
               }
+            },
+            {
+              id: "order_items",
+              number: "3",
+              label: "3. 발주품목",
+              keywords: ["발주품목", "품목", "품목조회", "단가", "가격", "물류단가", "발주단가"],
+              actionType: "start_item_lookup"
             }
           ]
         }
+      ],
+      orderItemKeywords: ["발주품목", "품목", "품목조회", "단가", "가격", "물류단가", "발주단가"],
+      orderItemCancelKeywords: ["취소", "웹발주메뉴로", "웹발주메뉴", "메뉴로"],
+      orderItems: [
+        { code: "11010001", name: "신선육8호(가공)-국내산", price: 5230 },
+        { code: "11010005", name: "신선육10호(가공)-국내산", price: 6210 },
+        { code: "11010022", name: "신선육12호-국내산통구이", price: 7000 },
+        { code: "11020009", name: "신선근위5kg(냉장)-국내산", price: 30000 },
+        { code: "11020025", name: "신선근위1kg(냉장)-국내산", price: 6300 },
+        { code: "11020042", name: "신선다리(가공)-국내산", price: 8380 },
+        { code: "11020043", name: "신선날개(가공)-국내산", price: 8380 },
+        { code: "11020046", name: "신선순살절단(가공-750g)-국내산", price: 8200 },
+        { code: "11040006", name: "양념컵소스", price: 6270 },
+        { code: "11040014", name: "파닭소스", price: 9240 },
+        { code: "11040019", name: "벌꿀소스", price: 7590 },
+        { code: "11040060", name: "고매치킨소스", price: 19690 },
+        { code: "11040062", name: "갈릭디핑소스", price: 17050 },
+        { code: "11040063", name: "엔젤코코소스(50ea)", price: 17050 },
+        { code: "11040067", name: "매운양념소스", price: 11000 },
+        { code: "11040068", name: "핫파이어살사링", price: 13750 },
+        { code: "11040069", name: "딥치즈링", price: 14850 },
+        { code: "11040070", name: "올리브랜치링", price: 14850 },
+        { code: "11050001", name: "각무(과세)", price: 21450 },
+        { code: "11050003", name: "영신봉지무", price: 9050 },
+        { code: "12030001", name: "모래집후라이드(냉동)-국내산", price: 14443 },
+        { code: "12030003", name: "멕시구운무뼈닭발-국내산", price: 9350 },
+        { code: "12030008", name: "멕시윙양념(태국산)", price: 52272 },
+        { code: "12030038", name: "치필링치킨(12EA)(국내산)", price: 93720 },
+        { code: "12030039", name: "(핫)치필링치킨(12EA)(국내산)", price: 98340 },
+        { code: "12040001", name: "멕시카나 양념1호(10kg)-생산", price: 50600 },
+        { code: "12040002", name: "멕시카나 땡초치킨소스-생산", price: 13849 },
+        { code: "12040006", name: "멕시카나 강정소스2-생산", price: 8360 },
+        { code: "12040012", name: "멕시카나 (NEW)골드간장소스-생산", price: 14300 },
+        { code: "12040014", name: "고추화삭소스(2kg)-생산", price: 18040 },
+        { code: "22050001", name: "골드다진마늘큐브(냉동)", price: 6600 },
+        { code: "22060002", name: "차돌짬뽕탕", price: 8250 },
+        { code: "22060005", name: "어묵퐁당(4팩)", price: 14740 },
+        { code: "22060006", name: "포테스틱감자", price: 16170 },
+        { code: "22060007", name: "달콤치즈볼", price: 20438 },
+        { code: "23050002", name: "눈꽃치즈시즈닝", price: 8085 },
+        { code: "23050006", name: "삼미파우다(양념용)", price: 50160 },
+        { code: "23050007", name: "삼미2차파우다(후라이드)", price: 55880 },
+        { code: "23050026", name: "찰진파우더(봉)", price: 8140 },
+        { code: "23050029", name: "파슬리가루", price: 3700 },
+        { code: "23050031", name: "치토스시즈닝", price: 8580 },
+        { code: "23050036", name: "1989 오리진시즈닝(100g)", price: 3410 },
+        { code: "23050040", name: "와삭칸파우더", price: 21890 },
+        { code: "23050041", name: "와삭칸염지액", price: 12100 },
+        { code: "23050042", name: "고추화삭시즈닝", price: 29040 },
+        { code: "23060009", name: "사이드메뉴박스", price: 52492 },
+        { code: "23060011", name: "멕시감자케찹", price: 9680 },
+        { code: "23060030", name: "고추튀김", price: 14960 },
+        { code: "23060037", name: "먹태(채가공)", price: 29500 },
+        { code: "23060054", name: "단짠감자치즈볼(봉)", price: 18513 },
+        { code: "23060060", name: "김말이튀김(떡볶이집)", price: 10043 },
+        { code: "23060063", name: "뉴멕시감자(봉)", price: 11800 },
+        { code: "23060065", name: "어묵전골", price: 3630 },
+        { code: "23060066", name: "소떡소떡", price: 8030 },
+        { code: "23060068", name: "치즈스틱", price: 18700 },
+        { code: "23060070", name: "멘보샤", price: 11990 },
+        { code: "23060073", name: "떡볶이떡(사각)", price: 3850 },
+        { code: "23060088", name: "골뱅이", price: 34980 },
+        { code: "23060089", name: "번데기", price: 13200 },
+        { code: "23060098", name: "통살오다리튀김", price: 14300 },
+        { code: "23080014", name: "2마리용트레이", price: 16500 },
+        { code: "23080019", name: "시식박스낱개", price: 3190 },
+        { code: "23080029", name: "콜라비닐(1000매)", price: 44300 },
+        { code: "23080037", name: "뉴멕시감자봉투", price: 22550 },
+        { code: "23080038", name: "반마리용 박스(50매)", price: 11869 },
+        { code: "23080042", name: "1마리용트레이(신)", price: 17600 },
+        { code: "23080046", name: "한마리용비닐(신)", price: 109648 },
+        { code: "23080047", name: "1마리용반트레이(신)", price: 30000 },
+        { code: "23080048", name: "opp테이프", price: 5650 },
+        { code: "23080049", name: "1마리용박스(200)", price: 74800 },
+        { code: "23080055", name: "시즈닝클린백", price: 8250 },
+        { code: "23080061", name: "(신)2마리용박스", price: 64900 },
+        { code: "23090013", name: "멕반팔티셔츠2022(곤색)", price: 8800 },
+        { code: "23090014", name: "멕긴팔티셔츠2022(곤색)", price: 9900 },
+        { code: "23090086", name: "업소용앞치마(남색)", price: 9900 },
+        { code: "23090087", name: "업소용모자(남색)", price: 9900 },
+        { code: "23100001", name: "물티슈", price: 14960 },
+        { code: "23100006", name: "냅킨", price: 24981 },
+        { code: "23100007", name: "소금", price: 7491 },
+        { code: "23100011", name: "고무밴드-2", price: 6300 },
+        { code: "23100072", name: "접시(한마리용)스마일", price: 5300 },
+        { code: "23100081", name: "디지털타이머", price: 7997 },
+        { code: "23100118", name: "젓가락(대나무)", price: 21560 },
+        { code: "23110003", name: "여과지(필터)엘앤피(대)", price: 49995 },
+        { code: "23110006", name: "린나이분리대(칸막이)", price: 24992 },
+        { code: "23110029", name: "여과지(필터)엘앤피(소)", price: 49995 },
+        { code: "23120060", name: "햇반(24EA)", price: 25850 },
+        { code: "23120124", name: "공주목걸이(1ea)", price: 990 },
+        { code: "23120127", name: "공주요술봉(1ea)", price: 1100 },
+        { code: "23130114", name: "화사 X배너", price: 27500 },
+        { code: "33060001", name: "새우칩", price: 4290 }
       ]
     };
 
+    /**
+     * =========================================================================
+     * 직원 전용 모드 설정 및 데이터 (STAFF_CONFIG / STAFF_DATA)
+     * - accessCodes: 직원 모드 잠금 해제 코드 목록 (공개 화면에 노출 금지)
+     * - topics: CHAT_DATA.topics 와 동일한 구조로 직원용 업무 매뉴얼 항목을 추가하세요.
+     * =========================================================================
+     */
+    var STAFF_CONFIG = {
+      accessCodes: ["261201", "250304", "251201"],
+      exitKeywords: ["직원 모드 종료", "직원모드종료", "직원 종료", "직원종료"]
+    };
+
+    var STAFF_DATA = {
+      greeting: {
+        text: "직원용 업무 매뉴얼입니다. 무엇을 조회할까요?",
+        quickReplies: [
+          { label: "사업자번호", action: "start_brn_lookup" },
+          { label: "담당자", action: "start_store_lookup", mode: "sv" },
+          { label: "배송기사", action: "start_store_lookup", mode: "driver" },
+          { label: "매장배송요일", action: "start_store_lookup", mode: "days" },
+          { label: "웹발주 / 발주", action: "open_topic", topicId: "weborder" },
+          { label: "직원 모드 종료", action: "exit_staff", variant: "staff-exit" }
+        ]
+      },
+      fallback: {
+        text: "등록된 직원용 키워드를 입력해 주세요.",
+        quickReplies: [
+          { label: "사업자번호", action: "start_brn_lookup" },
+          { label: "담당자", action: "start_store_lookup", mode: "sv" },
+          { label: "배송기사", action: "start_store_lookup", mode: "driver" },
+          { label: "매장배송요일", action: "start_store_lookup", mode: "days" },
+          { label: "웹발주 / 발주", action: "open_topic", topicId: "weborder" },
+          { label: "직원 모드 종료", action: "exit_staff", variant: "staff-exit" }
+        ]
+      },
+      brnKeywords: ["사업자번호", "사업자등록번호", "사업자 번호", "사업자"],
+      brnCancelKeywords: ["취소", "직원메뉴로", "직원메뉴", "메뉴로"],
+      businessNumbers: [
+        { name: "9단지점", brn: "3120875448" },
+        { name: "가경점", brn: "3370200925" },
+        { name: "가양2점", brn: "3130863891" },
+        { name: "고대점", brn: "3343600877" },
+        { name: "관저점", brn: "3620602892" },
+        { name: "괴산점", brn: "7360201193" },
+        { name: "구성점", brn: "4654501115" },
+        { name: "금천점", brn: "1341328427" },
+        { name: "남당항점", brn: "1494201060" },
+        { name: "내포신도시점", brn: "6053770011" },
+        { name: "논산연산점", brn: "2471802451" },
+        { name: "당진석문점", brn: "4932901876" },
+        { name: "당진송산점", brn: "7481501895" },
+        { name: "당진읍내점", brn: "2920304042" },
+        { name: "대전도안점", brn: "2802601643" },
+        { name: "대전상대점", brn: "8834701393" },
+        { name: "대전송촌점", brn: "2917800338" },
+        { name: "대천해수욕장점", brn: "1201402518" },
+        { name: "덕산점", brn: "8135900253" },
+        { name: "동대점", brn: "8027600148" },
+        { name: "둔산샘머리점", brn: "3140231857" },
+        { name: "롯데괴정점", brn: "3491301113" },
+        { name: "명천점", brn: "5675700661" },
+        { name: "목천점", brn: "3122194478" },
+        { name: "배방점", brn: "8610802637" },
+        { name: "백석점", brn: "5414401289" },
+        { name: "병천점", brn: "3122420415" },
+        { name: "부여홍산점", brn: "2324000559" },
+        { name: "서산석림점", brn: "6480901274" },
+        { name: "서산성연점", brn: "6812301020" },
+        { name: "서산점", brn: "5014501051" },
+        { name: "서산해미점", brn: "6340402041" },
+        { name: "서산호수공원점", brn: "1590103816" },
+        { name: "성정점", brn: "4186000525" },
+        { name: "세이점", brn: "3052193073" },
+        { name: "세종나성점", brn: "2023365820" },
+        { name: "세종보람점", brn: "8280402291" },
+        { name: "세종부강점", brn: "2680301611" },
+        { name: "세종어진점", brn: "6580603550" },
+        { name: "소정점", brn: "3070751812" },
+        { name: "송악점", brn: "1900303276" },
+        { name: "순성점", brn: "2266100340" },
+        { name: "신관점", brn: "3070957090" },
+        { name: "신방점", brn: "3123133067" },
+        { name: "신부점", brn: "3814401144" },
+        { name: "신탄진점", brn: "8850903186" },
+        { name: "신흥점", brn: "3774300853" },
+        { name: "쌍봉점", brn: "3123057738" },
+        { name: "아산둔포점", brn: "2535000972" },
+        { name: "아산세교점", brn: "2683901527" },
+        { name: "아산신창점", brn: "1581902406" },
+        { name: "아산탕정점", brn: "3293601554" },
+        { name: "아산호서대점", brn: "6133761721" },
+        { name: "영동점", brn: "3020386604" },
+        { name: "예산군청점", brn: "7932701753" },
+        { name: "예산점", brn: "3110530016" },
+        { name: "오정점", brn: "3053025219" },
+        { name: "오창호수공원점", brn: "3170561593" },
+        { name: "옥천점", brn: "3020530900" },
+        { name: "온천점", brn: "4547500049" },
+        { name: "와동점", brn: "3064722891" },
+        { name: "용문점", brn: "3141550946" },
+        { name: "용산점", brn: "3020423493" },
+        { name: "용암점", brn: "6390502344" },
+        { name: "용전점", brn: "3052979456" },
+        { name: "용화점", brn: "4192901107" },
+        { name: "월평2점", brn: "3142439808" },
+        { name: "은산점", brn: "5800102587" },
+        { name: "음봉점", brn: "7440402256" },
+        { name: "음성점", brn: "3031130879" },
+        { name: "이원점", brn: "3020345388" },
+        { name: "조치원1점", brn: "1241768930" },
+        { name: "직산점", brn: "3122742652" },
+        { name: "진천이월점", brn: "2376400642" },
+        { name: "천안두정점", brn: "1361371309" },
+        { name: "천안불당점", brn: "7557200577" },
+        { name: "청주강내점", brn: "1592202199" },
+        { name: "청주교대점", brn: "3150354262" },
+        { name: "청주대점", brn: "3170415447" },
+        { name: "청주동남지구점", brn: "7811601623" },
+        { name: "청주봉명점", brn: "3352602035" },
+        { name: "청주사창점", brn: "1554301363" },
+        { name: "청주오송점", brn: "4362702204" },
+        { name: "청주척산점", brn: "5330302004" },
+        { name: "충남서천점", brn: "5665001125" },
+        { name: "충남안면도점", brn: "4451501341" },
+        { name: "충남청양점", brn: "2381300473" },
+        { name: "충남홍성점", brn: "6996300843" },
+        { name: "충북광혜원점", brn: "1393801028" },
+        { name: "충북내수점", brn: "7605300506" },
+        { name: "충북증평점", brn: "2737200527" },
+        { name: "충북혁신도시점", brn: "7152501818" },
+        { name: "충주문화점", brn: "7771201548" },
+        { name: "충주칠금점", brn: "1013593615" },
+        { name: "태안점", brn: "5450303248" },
+        { name: "풍세점", brn: "3122064429" },
+        { name: "하복대점", brn: "2843601585" },
+        { name: "홍성홍동점", brn: "2451303314" },
+        { name: "황간점", brn: "3020138393" }
+      ],
+      storeLookupTopics: [
+        {
+          mode: "sv",
+          label: "담당자",
+          keywords: ["담당자", "담당", "sv", "담당sv", "슈퍼바이저", "담당자명"]
+        },
+        {
+          mode: "driver",
+          label: "배송기사",
+          keywords: ["배송기사", "기사", "기사님", "배송", "차량", "차량번호", "배송차량", "담당기사"]
+        },
+        {
+          mode: "days",
+          label: "매장배송요일",
+          keywords: ["매장배송요일", "배송요일", "배송일", "요일", "입고요일", "입고일", "배송날짜"]
+        }
+      ],
+      storeLookupCancelKeywords: ["취소", "메뉴로", "직원메뉴로", "직원메뉴"],
+      storeInfo: [
+        { name: "9단지점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "금천점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "목천점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "병천점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "둔산샘머리점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "세이점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "소정점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "신관점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "신방점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "영동점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "오정점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "옥천점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "온천점", hasH: false, sv: "이상현", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "와동점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "용문점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "용산점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "용전점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "월평2점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "이원점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "조치원1점", hasH: false, sv: "이상현", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "직산점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "풍세점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "동대점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "예산점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "오창호수공원점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "덕산점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "가경점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "괴산점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "순성점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "롯데괴정점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "충북내수점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "서산성연점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "성정점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "음봉점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "청주동남지구점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "용암점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "세종보람점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "서산석림점", hasH: true, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "당진송산점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "은산점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "천안두정점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "충북진천점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "청주대점", hasH: true, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "용화점", hasH: false, sv: "이상현", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "태안점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "충주문화점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "세종대평점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "배방점", hasH: false, sv: "이상현", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "대전도안점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "음성점", hasH: true, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "명천점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "천안불당점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "남당항점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "관저점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "신부점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "화목토" },
+        { name: "아산호서대점", hasH: false, sv: "이상현", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "내포신도시점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "대천해수욕장점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "대전송촌점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "서산점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "충북증평점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "충남청양점", hasH: true, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "아산둔포점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "충북혁신도시점", hasH: false, sv: "이상현", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "송악점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "하복대점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "가양2점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "진천이월점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "부여홍산점", hasH: true, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "청주척산점", hasH: true, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "청주강서점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "대전상대점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "서산해미점", hasH: true, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "세종어진점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "논산연산점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "백석점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "충남서천점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "아산탕정점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "아산신창점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "청주오송점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "월수금" },
+        { name: "예산군청점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "서산호수공원점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "홍성홍동점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "청주봉명점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "청주강내점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "청주사창점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "청주교대점", hasH: false, sv: "김명철", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "세종나성점", hasH: false, sv: "이상현", truck: "중부 3호", plate: "서울90바 4115", driver: "서동현", days: "월수금" },
+        { name: "황간점", hasH: false, sv: "이상현", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" },
+        { name: "신탄진점", hasH: false, sv: "이상현", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "화목토" },
+        { name: "충남안면도점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "충남홍성점", hasH: false, sv: "김명철", truck: "중부 4호", plate: "강원80바 1755", driver: "오인석", days: "월수금" },
+        { name: "충남대산점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "월수금" },
+        { name: "당진석문점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "당진읍내점", hasH: false, sv: "김명철", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "쌍봉점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "화목토" },
+        { name: "충주칠금점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "충북광혜원점", hasH: false, sv: "김명철", truck: "중부 1호", plate: "서울83사 4688", driver: "박진용", days: "화목토" },
+        { name: "아산세교점", hasH: false, sv: "이상현", truck: "중부 5호", plate: "서울85바 8871", driver: "서동규", days: "월수금" },
+        { name: "대전탄방점", hasH: false, sv: "김명철", truck: "중부 2호", plate: "경기93아 8760", driver: "정규래", days: "화목토" }
+      ],
+      topics: []
+    };
+
+    var isStaff = false;
+    var staffSubMode = null; // null | "brn_lookup"
+    var storeLookupMode = null; // null | "sv" | "driver" | "days"
+    var orderItemLookupMode = false;
     var activeTopicId = null;
     var initialized = false;
+    var chatAppEl = null;
     var chatMessagesEl = null;
     var chatFormEl = null;
     var chatInputEl = null;
@@ -711,6 +1238,106 @@
     function pad2(num) {
       var s = String(num);
       return s.length < 2 ? "0" + s : s;
+    }
+
+    function formatPrice(num) {
+      var s = String(Math.round(Number(num) || 0));
+      var out = "";
+      var i, count = 0;
+      for (i = s.length - 1; i >= 0; i--) {
+        if (count > 0 && count % 3 === 0) {
+          out = "," + out;
+        }
+        out = s.charAt(i) + out;
+        count++;
+      }
+      return out + "원";
+    }
+
+    function isOrderItemKeyword(compacted) {
+      var i;
+      for (i = 0; i < CHAT_DATA.orderItemKeywords.length; i++) {
+        if (compacted === compactText(CHAT_DATA.orderItemKeywords[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isOrderItemCancel(compacted) {
+      var i;
+      for (i = 0; i < CHAT_DATA.orderItemCancelKeywords.length; i++) {
+        if (compacted === compactText(CHAT_DATA.orderItemCancelKeywords[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function normalizeItemToken(str) {
+      return compactText(str).replace(/[()]/g, "").replace(/파우더/g, "파우다");
+    }
+
+    function searchOrderItems(rawQuery) {
+      var q = compactText(rawQuery);
+      if (!q) return [];
+      var qNorm = normalizeItemToken(rawQuery);
+      var matches = [];
+      var i, item, nameC, nameNorm, codeC;
+      for (i = 0; i < CHAT_DATA.orderItems.length; i++) {
+        item = CHAT_DATA.orderItems[i];
+        nameC = compactText(item.name);
+        nameNorm = normalizeItemToken(item.name);
+        codeC = compactText(item.code);
+        if (containsText(nameC, q) || containsText(nameNorm, qNorm) || containsText(codeC, q)) {
+          matches.push(item);
+        }
+      }
+      return matches;
+    }
+
+    function startOrderItemLookup() {
+      activeTopicId = null;
+      staffSubMode = null;
+      storeLookupMode = null;
+      orderItemLookupMode = true;
+      appendBotMessage({
+        text: "품목을 말씀해주세요",
+        quickReplies: [
+          { label: "취소", action: "open_topic", topicId: "weborder", variant: "secondary" },
+          { label: "웹발주 메뉴로", action: "open_topic", topicId: "weborder", variant: "secondary" }
+        ]
+      });
+    }
+
+    function handleOrderItemInput(rawText) {
+      var matches = searchOrderItems(rawText);
+      if (matches.length > 0) {
+        orderItemLookupMode = false;
+        var headerText = matches.length === 1
+          ? "조회된 발주품목 안내입니다."
+          : "총 " + matches.length + "개 품목이 검색되었습니다.";
+        appendBotMessage({
+          type: "items",
+          text: headerText,
+          items: matches,
+          quickReplies: [
+            { label: "다른 품목 조회", action: "start_item_lookup" },
+            { label: "웹발주 메뉴로", action: "open_topic", topicId: "weborder", variant: "secondary" },
+            { label: "처음으로", action: "reset", variant: "secondary" }
+          ]
+        });
+        return;
+      }
+      // 일치 없음: 품목 조회 모드 유지
+      orderItemLookupMode = true;
+      appendBotMessage({
+        text: "일치하는 품목을 찾지 못했습니다. 다시 입력해 주세요.",
+        quickReplies: [
+          { label: "취소", action: "open_topic", topicId: "weborder", variant: "secondary" },
+          { label: "웹발주 메뉴로", action: "open_topic", topicId: "weborder", variant: "secondary" }
+        ]
+      });
     }
 
     function copyObj(src, extra) {
@@ -829,7 +1456,7 @@
         (function (item) {
           var btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "chip-btn" + (item.variant === "secondary" ? " secondary" : "");
+          btn.className = "chip-btn" + (item.variant === "secondary" ? " secondary" : (item.variant === "staff-exit" ? " staff-exit" : ""));
           btn.textContent = item.label;
           btn.addEventListener("click", function () {
             handleQuickReply(item);
@@ -973,6 +1600,168 @@
         }
 
         bubble.appendChild(card);
+      } else if (options.type === "brn") {
+        var brnIntro = document.createElement("div");
+        brnIntro.className = "bubble-text";
+        brnIntro.textContent = options.store.name + " 사업자등록번호 안내입니다.";
+        bubble.appendChild(brnIntro);
+
+        var brnCard = document.createElement("div");
+        brnCard.className = "brn-card";
+
+        var brnHeader = document.createElement("div");
+        brnHeader.className = "brn-header";
+
+        var brnName = document.createElement("span");
+        brnName.className = "brn-store-name";
+        brnName.textContent = options.store.name;
+
+        var brnCopyBtn = document.createElement("button");
+        brnCopyBtn.type = "button";
+        brnCopyBtn.className = "copy-btn";
+        brnCopyBtn.textContent = "번호 복사";
+        brnCopyBtn.addEventListener("click", function () {
+          copyTextOffline(options.store.brn, function (ok) {
+            if (ok) {
+              brnCopyBtn.textContent = "복사됨!";
+              brnCopyBtn.classList.add("copied");
+            } else {
+              brnCopyBtn.textContent = "복사 실패";
+            }
+            window.setTimeout(function () {
+              brnCopyBtn.textContent = "번호 복사";
+              brnCopyBtn.classList.remove("copied");
+            }, 1800);
+          });
+        });
+
+        brnHeader.appendChild(brnName);
+        brnHeader.appendChild(brnCopyBtn);
+        brnCard.appendChild(brnHeader);
+
+        var rowFmt = document.createElement("div");
+        rowFmt.className = "brn-row";
+        var lblFmt = document.createElement("span");
+        lblFmt.className = "brn-label";
+        lblFmt.textContent = "사업자번호";
+        var valFmt = document.createElement("span");
+        valFmt.className = "brn-value";
+        valFmt.textContent = formatBrn(options.store.brn);
+        rowFmt.appendChild(lblFmt);
+        rowFmt.appendChild(valFmt);
+        brnCard.appendChild(rowFmt);
+
+        var rowRaw = document.createElement("div");
+        rowRaw.className = "brn-row";
+        var lblRaw = document.createElement("span");
+        lblRaw.className = "brn-label";
+        lblRaw.textContent = "숫자만";
+        var valRaw = document.createElement("span");
+        valRaw.className = "brn-value raw";
+        valRaw.textContent = options.store.brn;
+        rowRaw.appendChild(lblRaw);
+        rowRaw.appendChild(valRaw);
+        brnCard.appendChild(rowRaw);
+
+        bubble.appendChild(brnCard);
+      } else if (options.type === "store_info") {
+        var siStore = options.store;
+        var siMode = options.mode;
+        var siTitleText = siStore.name;
+        if (siMode === "sv") {
+          siTitleText += " 담당자(SV) 안내입니다.";
+        } else if (siMode === "driver") {
+          siTitleText += " 배송기사·차량 안내입니다.";
+        } else {
+          siTitleText += " 매장배송요일 안내입니다.";
+        }
+
+        var siIntro = document.createElement("div");
+        siIntro.className = "bubble-text";
+        siIntro.textContent = siTitleText;
+        bubble.appendChild(siIntro);
+
+        var siCard = document.createElement("div");
+        siCard.className = "brn-card";
+
+        var siHeader = document.createElement("div");
+        siHeader.className = "brn-header";
+        var siName = document.createElement("span");
+        siName.className = "brn-store-name";
+        siName.textContent = siStore.name;
+        if (siStore.hasH) {
+          var hTag = document.createElement("span");
+          hTag.className = "store-tag-h";
+          hTag.textContent = "H";
+          siName.appendChild(hTag);
+        }
+        siHeader.appendChild(siName);
+        siCard.appendChild(siHeader);
+
+        function addInfoRow(labelText, valText, isHighlight) {
+          var r = document.createElement("div");
+          r.className = "brn-row";
+          var l = document.createElement("span");
+          l.className = "brn-label";
+          l.textContent = labelText;
+          var v = document.createElement("span");
+          v.className = "store-info-val" + (isHighlight ? " highlight" : "");
+          v.textContent = valText;
+          r.appendChild(l);
+          r.appendChild(v);
+          siCard.appendChild(r);
+        }
+
+        if (siMode === "sv") {
+          addInfoRow("담당자(SV)", siStore.sv, true);
+        } else if (siMode === "driver") {
+          addInfoRow("배송기사", siStore.driver, true);
+          addInfoRow("차량명", siStore.truck, false);
+          addInfoRow("차량번호", siStore.plate, false);
+        } else {
+          addInfoRow("매장배송요일", siStore.days, true);
+        }
+
+        bubble.appendChild(siCard);
+      } else if (options.type === "items") {
+        var itIntro = document.createElement("div");
+        itIntro.className = "bubble-text";
+        itIntro.textContent = options.text;
+        bubble.appendChild(itIntro);
+
+        var listWrap = document.createElement("div");
+        listWrap.className = "item-list";
+        var itIdx, itObj, card, meta, nameEl, codeEl, priceEl;
+
+        for (itIdx = 0; itIdx < options.items.length; itIdx++) {
+          itObj = options.items[itIdx];
+          card = document.createElement("div");
+          card.className = "item-card";
+
+          meta = document.createElement("div");
+          meta.className = "item-meta";
+
+          nameEl = document.createElement("div");
+          nameEl.className = "item-name";
+          nameEl.textContent = itObj.name;
+
+          codeEl = document.createElement("div");
+          codeEl.className = "item-code";
+          codeEl.textContent = "품목코드: " + itObj.code;
+
+          meta.appendChild(nameEl);
+          meta.appendChild(codeEl);
+
+          priceEl = document.createElement("div");
+          priceEl.className = "item-price";
+          priceEl.textContent = formatPrice(itObj.price);
+
+          card.appendChild(meta);
+          card.appendChild(priceEl);
+          listWrap.appendChild(card);
+        }
+
+        bubble.appendChild(listWrap);
       } else {
         appendMultilineText(bubble, options.text);
       }
@@ -996,14 +1785,347 @@
       scrollToBottom();
     }
 
-    function getTopicById(topicId) {
+    function getActiveTopics() {
+      var list = [];
       var i;
+      if (isStaff && STAFF_DATA && STAFF_DATA.topics) {
+        for (i = 0; i < STAFF_DATA.topics.length; i++) {
+          list.push(STAFF_DATA.topics[i]);
+        }
+      }
       for (i = 0; i < CHAT_DATA.topics.length; i++) {
-        if (CHAT_DATA.topics[i].id === topicId) {
-          return CHAT_DATA.topics[i];
+        list.push(CHAT_DATA.topics[i]);
+      }
+      return list;
+    }
+
+    function getTopicById(topicId) {
+      var topics = getActiveTopics();
+      var i;
+      for (i = 0; i < topics.length; i++) {
+        if (topics[i].id === topicId) {
+          return topics[i];
         }
       }
       return null;
+    }
+
+    function syncStaffUI() {
+      if (!chatAppEl) return;
+      if (isStaff) {
+        chatAppEl.classList.add("is-staff");
+      } else {
+        chatAppEl.classList.remove("is-staff");
+      }
+    }
+
+    function isStaffAccessCode(trimmedText) {
+      var i;
+      for (i = 0; i < STAFF_CONFIG.accessCodes.length; i++) {
+        if (trimmedText === STAFF_CONFIG.accessCodes[i]) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isStaffExitCommand(compacted) {
+      var i;
+      for (i = 0; i < STAFF_CONFIG.exitKeywords.length; i++) {
+        if (compacted === compactText(STAFF_CONFIG.exitKeywords[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isBrnKeyword(compacted) {
+      var i;
+      for (i = 0; i < STAFF_DATA.brnKeywords.length; i++) {
+        if (compacted === compactText(STAFF_DATA.brnKeywords[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function isBrnCancelKeyword(compacted) {
+      var i;
+      for (i = 0; i < STAFF_DATA.brnCancelKeywords.length; i++) {
+        if (compacted === compactText(STAFF_DATA.brnCancelKeywords[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function formatBrn(raw) {
+      var digits = String(raw || "").replace(/[^0-9]/g, "");
+      if (digits.length === 10) {
+        return digits.slice(0, 3) + "-" + digits.slice(3, 5) + "-" + digits.slice(5);
+      }
+      return raw;
+    }
+
+    function normalizeStoreName(str) {
+      var s = compactText(str);
+      s = s.replace(/\(중부\)h/g, "").replace(/\(중부\)/g, "");
+      if (s.indexOf("멕시카나") === 0) {
+        s = s.slice(4);
+      }
+      if (s.length > 1 && s.charAt(s.length - 1) === "점") {
+        s = s.slice(0, s.length - 1);
+      }
+      return s;
+    }
+
+    function matchStoreLookupMode(compacted) {
+      var i, j, topic;
+      for (i = 0; i < STAFF_DATA.storeLookupTopics.length; i++) {
+        topic = STAFF_DATA.storeLookupTopics[i];
+        for (j = 0; j < topic.keywords.length; j++) {
+          if (compacted === compactText(topic.keywords[j])) {
+            return topic.mode;
+          }
+        }
+      }
+      return null;
+    }
+
+    function isStoreLookupCancel(compacted) {
+      var i;
+      for (i = 0; i < STAFF_DATA.storeLookupCancelKeywords.length; i++) {
+        if (compacted === compactText(STAFF_DATA.storeLookupCancelKeywords[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function findStoreInfoByName(storeName) {
+      var i;
+      for (i = 0; i < STAFF_DATA.storeInfo.length; i++) {
+        if (STAFF_DATA.storeInfo[i].name === storeName) {
+          return STAFF_DATA.storeInfo[i];
+        }
+      }
+      return null;
+    }
+
+    function searchStoreInfo(rawQuery) {
+      var trimmed = compactText(rawQuery).replace(/\(중부\)h/g, "").replace(/\(중부\)/g, "");
+      if (!trimmed) return [];
+      var endsWithJeom = trimmed.length > 1 && trimmed.charAt(trimmed.length - 1) === "점";
+      var qNorm = normalizeStoreName(rawQuery);
+      if (!qNorm) return [];
+
+      var exact = [];
+      var partial = [];
+      var i, item, sNorm;
+      for (i = 0; i < STAFF_DATA.storeInfo.length; i++) {
+        item = STAFF_DATA.storeInfo[i];
+        sNorm = normalizeStoreName(item.name);
+        if (sNorm === qNorm) {
+          exact.push(item);
+        }
+        if (containsText(sNorm, qNorm) || containsText(compactText(item.name), trimmed)) {
+          partial.push(item);
+        }
+      }
+
+      if (endsWithJeom && exact.length === 1) {
+        return exact;
+      }
+      if (partial.length > 0) {
+        return partial;
+      }
+      return exact;
+    }
+
+    function startStoreLookup(mode) {
+      activeTopicId = null;
+      staffSubMode = null;
+      orderItemLookupMode = false;
+      storeLookupMode = mode;
+      appendBotMessage({
+        text: "점포명을 말씀해주세요",
+        quickReplies: [
+          { label: "취소", action: "cancel_store_lookup", variant: "secondary" },
+          { label: "처음으로", action: "reset", variant: "secondary" }
+        ]
+      });
+    }
+
+    function showStoreInfoResult(store, mode) {
+      storeLookupMode = null;
+      var replies = [];
+      if (mode !== "sv") {
+        replies.push({ label: "담당자도 보기", action: "select_store_info", storeName: store.name, mode: "sv" });
+      }
+      if (mode !== "driver") {
+        replies.push({ label: "배송기사도 보기", action: "select_store_info", storeName: store.name, mode: "driver" });
+      }
+      if (mode !== "days") {
+        replies.push({ label: "매장배송요일도 보기", action: "select_store_info", storeName: store.name, mode: "days" });
+      }
+      if (findBrnStoreByName(store.name)) {
+        replies.push({ label: "사업자번호도 보기", action: "select_brn", storeName: store.name });
+      }
+      replies.push({ label: "다른 점포 조회", action: "start_store_lookup", mode: mode, variant: "secondary" });
+      replies.push({ label: "직원 메뉴로", action: "staff_menu", variant: "secondary" });
+
+      appendBotMessage({
+        type: "store_info",
+        store: store,
+        mode: mode,
+        quickReplies: replies
+      });
+    }
+
+    function handleStoreLookupInput(rawText, mode) {
+      var matches = searchStoreInfo(rawText);
+      if (matches.length === 1) {
+        showStoreInfoResult(matches[0], mode);
+        return;
+      }
+      if (matches.length > 1) {
+        var replies = [];
+        var i;
+        for (i = 0; i < matches.length; i++) {
+          replies.push({
+            label: matches[i].name,
+            action: "select_store_info",
+            storeName: matches[i].name,
+            mode: mode
+          });
+        }
+        replies.push({ label: "취소", action: "cancel_store_lookup", variant: "secondary" });
+        appendBotMessage({
+          text: "총 " + matches.length + "개 점포가 검색되었습니다. 원하시는 점포를 선택해 주세요.",
+          quickReplies: replies
+        });
+        return;
+      }
+      // 일치 없음: 현재 조회 모드 유지
+      storeLookupMode = mode;
+      appendBotMessage({
+        text: "일치하는 점포를 찾지 못했습니다. 다시 입력해 주세요.",
+        quickReplies: [
+          { label: "취소", action: "cancel_store_lookup", variant: "secondary" },
+          { label: "처음으로", action: "reset", variant: "secondary" }
+        ]
+      });
+    }
+
+    function findBrnStoreByName(storeName) {
+      var i;
+      for (i = 0; i < STAFF_DATA.businessNumbers.length; i++) {
+        if (STAFF_DATA.businessNumbers[i].name === storeName) {
+          return STAFF_DATA.businessNumbers[i];
+        }
+      }
+      return null;
+    }
+
+    function searchBrnStores(rawQuery) {
+      var trimmed = compactText(rawQuery);
+      if (!trimmed) return [];
+      var endsWithJeom = trimmed.length > 1 && trimmed.charAt(trimmed.length - 1) === "점";
+      var qNorm = normalizeStoreName(rawQuery);
+      if (!qNorm) return [];
+
+      var exact = [];
+      var partial = [];
+      var i, item, sNorm;
+      for (i = 0; i < STAFF_DATA.businessNumbers.length; i++) {
+        item = STAFF_DATA.businessNumbers[i];
+        sNorm = normalizeStoreName(item.name);
+        if (sNorm === qNorm) {
+          exact.push(item);
+        }
+        if (containsText(sNorm, qNorm) || containsText(compactText(item.name), compactText(rawQuery))) {
+          partial.push(item);
+        }
+      }
+
+      if (endsWithJeom && exact.length === 1) {
+        return exact;
+      }
+      if (partial.length > 0) {
+        return partial;
+      }
+      return exact;
+    }
+
+    function startBrnLookup() {
+      activeTopicId = null;
+      storeLookupMode = null;
+      orderItemLookupMode = false;
+      staffSubMode = "brn_lookup";
+      appendBotMessage({
+        text: "점포명을 말씀해주세요",
+        quickReplies: [
+          { label: "취소", action: "cancel_brn", variant: "secondary" },
+          { label: "직원 메뉴로", action: "staff_menu", variant: "staff-exit" }
+        ]
+      });
+    }
+
+    function showBrnResult(store) {
+      staffSubMode = null;
+      appendBotMessage({
+        type: "brn",
+        store: store,
+        quickReplies: (function () {
+          var list = [];
+          if (findStoreInfoByName(store.name)) {
+            list.push({ label: "담당자도 보기", action: "select_store_info", storeName: store.name, mode: "sv" });
+            list.push({ label: "배송기사도 보기", action: "select_store_info", storeName: store.name, mode: "driver" });
+            list.push({ label: "매장배송요일도 보기", action: "select_store_info", storeName: store.name, mode: "days" });
+          }
+          list.push({ label: "다른 점포 조회", action: "start_brn_lookup", variant: "secondary" });
+          list.push({ label: "직원 메뉴로", action: "staff_menu", variant: "secondary" });
+          return list;
+        })()
+      });
+    }
+
+    function handleBrnLookupInput(rawText) {
+      var matches = searchBrnStores(rawText);
+      if (matches.length === 1) {
+        showBrnResult(matches[0]);
+        return;
+      }
+      if (matches.length > 1) {
+        var replies = [];
+        var i;
+        for (i = 0; i < matches.length; i++) {
+          replies.push({
+            label: matches[i].name,
+            action: "select_brn",
+            storeName: matches[i].name
+          });
+        }
+        replies.push({
+          label: "직원 메뉴로",
+          action: "staff_menu",
+          variant: "secondary"
+        });
+        appendBotMessage({
+          text: "총 " + matches.length + "개 점포가 검색되었습니다. 원하시는 점포를 선택해 주세요.",
+          quickReplies: replies
+        });
+        return;
+      }
+      // 일치 없음: 점포 조회 모드 유지
+      staffSubMode = "brn_lookup";
+      appendBotMessage({
+        text: "일치하는 점포를 찾지 못했습니다. 다시 입력해 주세요.",
+        quickReplies: [
+          { label: "취소", action: "cancel_brn", variant: "secondary" },
+          { label: "직원 메뉴로", action: "staff_menu", variant: "staff-exit" }
+        ]
+      });
     }
 
     function getSubById(topic, subId) {
@@ -1019,14 +2141,60 @@
 
     function showGreeting() {
       activeTopicId = null;
+      staffSubMode = null;
+      storeLookupMode = null;
+      orderItemLookupMode = false;
+      syncStaffUI();
       appendBotMessage({
         text: CHAT_DATA.greeting.text,
         quickReplies: CHAT_DATA.greeting.quickReplies
       });
     }
 
+    function showStaffGreeting() {
+      activeTopicId = null;
+      staffSubMode = null;
+      storeLookupMode = null;
+      orderItemLookupMode = false;
+      syncStaffUI();
+      var replies = [];
+      var i;
+      if (STAFF_DATA && STAFF_DATA.topics) {
+        for (i = 0; i < STAFF_DATA.topics.length; i++) {
+          replies.push({
+            label: STAFF_DATA.topics[i].title,
+            action: "open_topic",
+            topicId: STAFF_DATA.topics[i].id
+          });
+        }
+      }
+      for (i = 0; i < STAFF_DATA.greeting.quickReplies.length; i++) {
+        replies.push(STAFF_DATA.greeting.quickReplies[i]);
+      }
+      appendBotMessage({
+        text: STAFF_DATA.greeting.text,
+        quickReplies: replies
+      });
+    }
+
+    function exitStaffMode() {
+      isStaff = false;
+      staffSubMode = null;
+      storeLookupMode = null;
+      orderItemLookupMode = false;
+      activeTopicId = null;
+      syncStaffUI();
+      if (chatMessagesEl) {
+        chatMessagesEl.innerHTML = "";
+      }
+      showGreeting();
+    }
+
     function showTopicMenu(topic) {
       activeTopicId = topic.id;
+      staffSubMode = null;
+      storeLookupMode = null;
+      orderItemLookupMode = false;
       var quickReplies = [];
       var i;
       for (i = 0; i < topic.subQuestions.length; i++) {
@@ -1045,6 +2213,10 @@
     }
 
     function showSubAnswer(topic, sub) {
+      if (sub.actionType === "start_item_lookup") {
+        startOrderItemLookup();
+        return;
+      }
       activeTopicId = topic.id;
       var quickReplies = [];
       var i;
@@ -1064,16 +2236,30 @@
         action: "reset",
         variant: "secondary"
       });
+      if (isStaff) {
+        quickReplies.push({
+          label: "직원 모드 종료",
+          action: "exit_staff",
+          variant: "staff-exit"
+        });
+      }
 
       var payload = copyObj(sub.answer, { quickReplies: quickReplies });
       appendBotMessage(payload);
     }
 
     function showFallback() {
-      appendBotMessage({
-        text: CHAT_DATA.fallback.text,
-        quickReplies: CHAT_DATA.fallback.quickReplies
-      });
+      if (isStaff) {
+        appendBotMessage({
+          text: STAFF_DATA.fallback.text,
+          quickReplies: STAFF_DATA.fallback.quickReplies
+        });
+      } else {
+        appendBotMessage({
+          text: CHAT_DATA.fallback.text,
+          quickReplies: CHAT_DATA.fallback.quickReplies
+        });
+      }
     }
 
     function matchSubQuestion(topic, normalized, compacted) {
@@ -1100,9 +2286,10 @@
     }
 
     function matchParentTopic(normalized, compacted) {
+      var topics = getActiveTopics();
       var i, j, topic, kw, kwCompact;
-      for (i = 0; i < CHAT_DATA.topics.length; i++) {
-        topic = CHAT_DATA.topics[i];
+      for (i = 0; i < topics.length; i++) {
+        topic = topics[i];
         for (j = 0; j < topic.parentKeywords.length; j++) {
           kw = normalizeText(topic.parentKeywords[j]);
           kwCompact = compactText(kw);
@@ -1116,8 +2303,50 @@
 
     function handleQuickReply(item) {
       appendUserMessage(item.label);
-      if (item.action === "reset") {
-        showGreeting();
+      if (item.action === "exit_staff") {
+        exitStaffMode();
+      } else if (item.action === "start_store_lookup") {
+        if (isStaff) {
+          startStoreLookup(item.mode);
+        }
+      } else if (item.action === "select_store_info") {
+        if (isStaff) {
+          var foundInfo = findStoreInfoByName(item.storeName);
+          if (foundInfo) {
+            showStoreInfoResult(foundInfo, item.mode);
+          }
+        }
+      } else if (item.action === "cancel_store_lookup") {
+        if (isStaff) {
+          showStaffGreeting();
+        } else {
+          showGreeting();
+        }
+      } else if (item.action === "start_brn_lookup") {
+        if (isStaff) {
+          startBrnLookup();
+        }
+      } else if (item.action === "select_brn") {
+        if (isStaff) {
+          var foundStore = findBrnStoreByName(item.storeName);
+          if (foundStore) {
+            showBrnResult(foundStore);
+          }
+        }
+      } else if (item.action === "cancel_brn" || item.action === "staff_menu") {
+        if (isStaff) {
+          showStaffGreeting();
+        } else {
+          showGreeting();
+        }
+      } else if (item.action === "reset") {
+        if (isStaff) {
+          showStaffGreeting();
+        } else {
+          showGreeting();
+        }
+      } else if (item.action === "start_item_lookup") {
+        startOrderItemLookup();
       } else if (item.action === "open_topic") {
         var topic = getTopicById(item.topicId);
         if (topic) showTopicMenu(topic);
@@ -1137,7 +2366,20 @@
       var normalized = normalizeText(text);
       var compacted = compactText(text);
 
-      // 1) 처음으로 / 초기화 명령어
+      // 0) 직원 모드 코드 입력 시 잠금 해제 (비공개)
+      if (!isStaff && isStaffAccessCode(text)) {
+        isStaff = true;
+        showStaffGreeting();
+        return;
+      }
+
+      // 0-1) 직원 모드 종료 명령어
+      if (isStaff && isStaffExitCommand(compacted)) {
+        exitStaffMode();
+        return;
+      }
+
+      // 1) 처음으로 / 초기화 명령어 (현재 모드 유지)
       var isReset = false;
       var i;
       for (i = 0; i < CHAT_DATA.resetKeywords.length; i++) {
@@ -1147,7 +2389,65 @@
         }
       }
       if (isReset) {
-        showGreeting();
+        if (isStaff) {
+          showStaffGreeting();
+        } else {
+          showGreeting();
+        }
+        return;
+      }
+
+      // 1-1) 직원 모드: 사업자번호 조회 진입 또는 취소/검색 처리
+      if (isStaff) {
+        if (isBrnKeyword(compacted)) {
+          startBrnLookup();
+          return;
+        }
+        if (staffSubMode === "brn_lookup") {
+          if (isBrnCancelKeyword(compacted)) {
+            showStaffGreeting();
+            return;
+          }
+          handleBrnLookupInput(text);
+          return;
+        }
+      }
+
+      // 1-2) 직원 모드 전용: 담당자 / 배송기사 / 매장배송요일 키워드 진입 및 검색
+      if (isStaff) {
+        var matchedStoreMode = matchStoreLookupMode(compacted);
+        if (matchedStoreMode) {
+          startStoreLookup(matchedStoreMode);
+          return;
+        }
+        if (storeLookupMode) {
+          if (isStoreLookupCancel(compacted)) {
+            showStaffGreeting();
+            return;
+          }
+          handleStoreLookupInput(text, storeLookupMode);
+          return;
+        }
+      }
+
+      // 1-3) 공용 조회: 발주품목 / 단가 직접 키워드 진입 및 검색
+      if (isOrderItemKeyword(compacted)) {
+        startOrderItemLookup();
+        return;
+      }
+      if (orderItemLookupMode) {
+        if (isOrderItemCancel(compacted)) {
+          var webTopic = getTopicById("weborder");
+          if (webTopic) {
+            showTopicMenu(webTopic);
+          } else if (isStaff) {
+            showStaffGreeting();
+          } else {
+            showGreeting();
+          }
+          return;
+        }
+        handleOrderItemInput(text);
         return;
       }
 
@@ -1172,6 +2472,28 @@
             showSubAnswer(currentTopic, sub);
             return;
           }
+        }
+      }
+
+      // 3-1) 공용 직접 검색: 메인 입력창에 발주품목명/코드를 바로 입력한 경우 (2자 이상)
+      if (compacted.length >= 2) {
+        var directItems = searchOrderItems(text);
+        if (directItems.length > 0) {
+          orderItemLookupMode = false;
+          var directHeader = directItems.length === 1
+            ? "조회된 발주품목 안내입니다."
+            : "총 " + directItems.length + "개 품목이 검색되었습니다.";
+          appendBotMessage({
+            type: "items",
+            text: directHeader,
+            items: directItems,
+            quickReplies: [
+              { label: "다른 품목 조회", action: "start_item_lookup" },
+              { label: "웹발주 메뉴로", action: "open_topic", topicId: "weborder", variant: "secondary" },
+              { label: "처음으로", action: "reset", variant: "secondary" }
+            ]
+          });
+          return;
         }
       }
 
@@ -1220,7 +2542,11 @@
     function handleReset() {
       if (!chatMessagesEl) return;
       chatMessagesEl.innerHTML = "";
-      showGreeting();
+      if (isStaff) {
+        showStaffGreeting();
+      } else {
+        showGreeting();
+      }
       if (chatInputEl) {
         chatInputEl.value = "";
         syncSendButtonVisual();
@@ -1235,6 +2561,7 @@
     function init() {
       if (initialized) return;
       try {
+        chatAppEl = document.getElementById("chatApp");
         chatMessagesEl = document.getElementById("chatMessages");
         chatFormEl = document.getElementById("chatForm");
         chatInputEl = document.getElementById("chatInput");
