@@ -712,6 +712,12 @@
       height: 245px;
     }
 
+    .ship-chart-svg.is-wide {
+      width: 640px;
+      min-width: 640px;
+      height: 252px;
+    }
+
     .ship-chart-detail {
       margin-top: 6px;
       padding: 6px 8px;
@@ -2257,10 +2263,47 @@
       return list;
     }
 
+    var TEAM_TOTAL_KEYWORDS = ["팀합산", "팀전체", "팀", "전체", "중부영업팀", "합계", "총합"];
+
+    function getTeamTotalLabel() {
+      var count = getShipmentStoreNames().length;
+      return "팀 합산 (전체 " + count + "개점)";
+    }
+
+    function isTeamTotalKeyword(compacted) {
+      var i;
+      for (i = 0; i < TEAM_TOTAL_KEYWORDS.length; i++) {
+        if (compacted === compactText(TEAM_TOTAL_KEYWORDS[i])) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     function getShipmentSeries(targetName, year) {
       var yKey = String(year);
       var sum = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-      var i, arr;
+      var i, k, arr, foundAny = false;
+      if (targetName === getTeamTotalLabel()) {
+        for (k in SHIPMENT_DATA.stores) {
+          if (Object.prototype.hasOwnProperty.call(SHIPMENT_DATA.stores, k)) {
+            arr = SHIPMENT_DATA.stores[k][yKey];
+            if (arr) {
+              foundAny = true;
+              for (i = 0; i < 12; i++) {
+                sum[i] += Number(arr[i] || 0);
+              }
+            }
+          }
+        }
+        if (foundAny) {
+          for (i = 0; i < 12; i++) {
+            sum[i] = Math.round(sum[i] * 100) / 100;
+          }
+          return sum;
+        }
+        return null;
+      }
       if (Object.prototype.hasOwnProperty.call(SHIPMENT_DATA.stores, targetName)) {
         arr = SHIPMENT_DATA.stores[targetName][yKey];
         if (arr) {
@@ -2388,10 +2431,11 @@
         }
       }
 
-      var W = 560;
-      var H = 245;
-      var M_LEFT = 46;
-      var M_RIGHT = 18;
+      var isWide = yMax >= 10000;
+      var W = isWide ? 640 : 560;
+      var H = isWide ? 252 : 245;
+      var M_LEFT = yMax >= 100000 ? 58 : (yMax >= 10000 ? 52 : 46);
+      var M_RIGHT = isWide ? 24 : 18;
       var M_TOP = 26;
       var M_BOTTOM = 32;
       var plotW = W - M_LEFT - M_RIGHT;
@@ -2442,7 +2486,7 @@
       scrollWrap.className = "ship-chart-scroll";
 
       var svg = createSvgEl("svg", {
-        "class": "ship-chart-svg",
+        "class": isWide ? "ship-chart-svg is-wide" : "ship-chart-svg",
         "width": W,
         "height": H,
         "viewBox": "0 0 " + W + " " + H,
@@ -2620,7 +2664,7 @@
           "x": cx.toFixed(1),
           "y": topY25.toFixed(1),
           "text-anchor": "middle",
-          "font-size": "8.5",
+          "font-size": isWide ? "7.8" : "8.5",
           "font-weight": "600",
           "fill": "#1d4ed8",
           "font-family": "sans-serif"
@@ -2632,7 +2676,7 @@
           "x": cx.toFixed(1),
           "y": topY26.toFixed(1),
           "text-anchor": "middle",
-          "font-size": "8.8",
+          "font-size": isWide ? "8.0" : "8.8",
           "font-weight": "700",
           "fill": "#b91c1c",
           "font-family": "sans-serif"
@@ -2678,6 +2722,7 @@
       appendBotMessage({
         text: "점포명을 말씀해주세요",
         quickReplies: [
+          { label: "팀 합산", action: "ship_select_target", target: getTeamTotalLabel() },
           { label: "취소", action: "staff_menu", variant: "secondary" },
           { label: "직원 메뉴로", action: "staff_menu", variant: "secondary" }
         ]
@@ -2907,6 +2952,10 @@
     }
 
     function handleShipmentStoreInput(rawText) {
+      if (isTeamTotalKeyword(compactText(rawText))) {
+        promptShipmentModeForTarget(getTeamTotalLabel());
+        return;
+      }
       var matches = searchShipmentTargets(rawText);
       if (matches.length === 1) {
         promptShipmentModeForTarget(matches[0]);
@@ -3606,6 +3655,10 @@
       if (isStaff) {
         if (isShipmentKeyword(compacted)) {
           startShipmentMenu();
+          return;
+        }
+        if (isTeamTotalKeyword(compacted)) {
+          promptShipmentModeForTarget(getTeamTotalLabel());
           return;
         }
         if (shipmentState && shipmentState.step === "await_store") {
